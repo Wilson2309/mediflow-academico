@@ -1,0 +1,69 @@
+<?php
+
+namespace Tests\Feature\Auth;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Tests\TestCase;
+
+class PasswordConfirmationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_confirm_password_screen_can_be_rendered(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get('/confirm-password');
+
+        $response->assertOk()
+            ->assertSee('Confirma tu identidad')
+            ->assertSee('Confirmar y continuar')
+            ->assertSee('autofocus', false)
+            ->assertDontSee('This is a secure area');
+    }
+
+    public function test_password_can_be_confirmed(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post('/confirm-password', [
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect();
+        $response->assertSessionHasNoErrors();
+    }
+
+    public function test_password_is_not_confirmed_with_invalid_password(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post('/confirm-password', [
+            'password' => 'wrong-password',
+        ]);
+
+        $response->assertSessionHasErrors();
+    }
+
+    public function test_password_confirmation_attempts_are_throttled(): void
+    {
+        $validPassword = Str::random(40);
+        $user = User::factory()->create([
+            'password' => Hash::make($validPassword),
+        ]);
+        $this->actingAs($user);
+
+        for ($attempt = 0; $attempt < 6; $attempt++) {
+            $this->post('/confirm-password', [
+                'password' => Str::random(40),
+            ])->assertSessionHasErrors('password');
+        }
+
+        $this->post('/confirm-password', [
+            'password' => Str::random(40),
+        ])->assertTooManyRequests();
+    }
+}

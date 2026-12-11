@@ -1,0 +1,458 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        background: #F8FAFC;
+        scroll-behavior: smooth;
+    }
+
+    section[id] {
+        scroll-margin-top: 96px !important;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .landing-navbar {
+        border-bottom: 1px solid transparent;
+        background: rgb(248 250 252 / 44%);
+        transition:
+            background-color 300ms ease,
+            border-color 300ms ease,
+            box-shadow 300ms ease;
+    }
+
+    .landing-navbar.is-scrolled {
+        border-color: rgb(226 232 240 / 88%);
+        background: rgb(255 255 255 / 92%);
+        box-shadow: 0 12px 32px -24px rgb(15 23 42 / 45%);
+    }
+
+    .landing-hero {
+        background:
+            radial-gradient(circle at 78% 18%, rgb(37 99 235 / 16%), transparent 34%),
+            radial-gradient(circle at 16% 44%, rgb(56 189 248 / 15%), transparent 30%),
+            linear-gradient(180deg, #F3F8FF 0%, #F8FAFC 58%, #FFFFFF 100%);
+    }
+
+    .landing-hero-grid {
+        background-image:
+            linear-gradient(to right, rgb(148 163 184 / 12%) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(148 163 184 / 12%) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, black 0%, rgb(0 0 0 / 80%) 58%, transparent 96%);
+    }
+
+    .landing-depth {
+        transform: translate3d(var(--landing-depth-x, 0), var(--landing-depth-y, 0), 0);
+        transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+    }
+
+    .landing-glow {
+        background:
+            radial-gradient(circle at 42% 34%, rgb(56 189 248 / 20%), transparent 52%),
+            radial-gradient(circle at 72% 24%, rgb(37 99 235 / 18%), transparent 48%);
+    }
+
+    .landing-orbit {
+        border: 1px solid rgb(37 99 235 / 10%);
+        box-shadow: inset 0 0 60px rgb(56 189 248 / 5%);
+        animation: landing-orbit-drift 11s ease-in-out infinite;
+    }
+
+    .landing-eyebrow {
+        box-shadow:
+            0 10px 30px -18px rgb(37 99 235 / 45%),
+            inset 0 1px 0 rgb(255 255 255 / 85%);
+    }
+
+    .landing-status-dot {
+        box-shadow: 0 0 0 0 rgb(16 185 129 / 35%);
+        animation: landing-status-pulse 2.6s ease-out infinite;
+    }
+
+    .landing-demo-aura {
+        animation: landing-aura-breathe 5.8s ease-in-out infinite;
+    }
+
+    .landing-demo-float {
+        --landing-float-distance: -7px;
+        animation: mediflow-card-float 5s ease-in-out infinite;
+        will-change: transform;
+    }
+
+    .landing-report-float {
+        --landing-float-distance: -7px;
+        animation: mediflow-card-float 5.4s ease-in-out -1.35s infinite;
+        will-change: transform;
+    }
+
+    .landing-demo-shell {
+        box-shadow:
+            0 32px 70px -28px rgb(15 23 42 / 32%),
+            0 12px 30px -22px rgb(37 99 235 / 35%);
+    }
+
+    .landing-demo-shell::after {
+        position: absolute;
+        z-index: 10;
+        inset: 0;
+        width: 42%;
+        content: '';
+        pointer-events: none;
+        background: linear-gradient(105deg, transparent 20%, rgb(255 255 255 / 18%) 50%, transparent 80%);
+        transform: translateX(-160%) skewX(-12deg);
+        animation: landing-demo-sheen 7.5s ease-in-out infinite;
+    }
+
+    .landing-demo-metric {
+        animation: landing-metric-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: var(--landing-metric-delay, 500ms);
+        transition:
+            border-color 250ms ease,
+            box-shadow 250ms ease,
+            transform 250ms ease;
+    }
+
+    .landing-chart-bar {
+        transform-origin: center bottom;
+        animation: landing-chart-grow 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: var(--landing-bar-delay, 800ms);
+    }
+
+    .landing-proof {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .landing-proof::before {
+        position: absolute;
+        inset: -0.75rem -1rem;
+        z-index: -1;
+        border: 1px solid rgb(226 232 240 / 70%);
+        border-radius: 1rem;
+        content: '';
+        background: linear-gradient(90deg, rgb(255 255 255 / 58%), rgb(248 250 252 / 34%));
+        box-shadow: 0 18px 45px -38px rgb(15 23 42 / 35%);
+    }
+
+    .landing-trust-strip {
+        background: linear-gradient(90deg, #FFFFFF, #F8FBFF 50%, #FFFFFF);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 90%);
+    }
+
+    .landing-section-depth {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+    }
+
+    .landing-section-depth::before {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        content: '';
+        pointer-events: none;
+        background:
+            radial-gradient(circle at 8% 18%, rgb(56 189 248 / 8%), transparent 24rem),
+            radial-gradient(circle at 92% 82%, rgb(37 99 235 / 7%), transparent 26rem);
+    }
+
+    .landing-section-depth > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    .js [data-reveal],
+    .js [data-reveal-group] > * {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+            opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--landing-reveal-delay, 0ms);
+    }
+
+    .js [data-reveal].is-visible,
+    .js [data-reveal-group] > .is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .public-card {
+        transition:
+            border-color 300ms ease,
+            background-color 300ms ease,
+            box-shadow 300ms ease,
+            transform 300ms ease;
+    }
+
+    .public-card-icon {
+        transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .public-action {
+        transition:
+            background-color 250ms ease,
+            border-color 250ms ease,
+            color 250ms ease,
+            box-shadow 250ms ease,
+            transform 250ms ease;
+    }
+
+    .public-action:focus-visible {
+        outline: 3px solid rgb(56 189 248 / 55%);
+        outline-offset: 3px;
+    }
+
+    .public-action:active {
+        transform: translateY(0) scale(0.99);
+    }
+
+    .public-action-arrow {
+        transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .public-action-primary {
+        position: relative;
+        overflow: hidden;
+        box-shadow:
+            0 14px 28px -16px rgb(37 99 235 / 68%),
+            inset 0 1px 0 rgb(255 255 255 / 18%);
+    }
+
+    .public-action-primary::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+        pointer-events: none;
+        background: linear-gradient(110deg, transparent 26%, rgb(255 255 255 / 22%) 50%, transparent 74%);
+        transform: translateX(-140%);
+        transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .landing-nav-link {
+        position: relative;
+    }
+
+    .landing-nav-link::after {
+        position: absolute;
+        right: 50%;
+        bottom: -0.5rem;
+        left: 50%;
+        height: 2px;
+        border-radius: 999px;
+        content: '';
+        background: linear-gradient(90deg, #38BDF8, #2563EB);
+        transition: right 250ms ease, left 250ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .public-card:hover {
+            border-color: rgb(37 99 235 / 28%);
+            box-shadow: 0 24px 46px -30px rgb(15 23 42 / 38%);
+            transform: translateY(-5px) scale(1.01);
+        }
+
+        .public-card:hover .public-card-icon {
+            transform: translateY(-1px) scale(1.05) rotate(2deg);
+        }
+
+        .public-action:hover {
+            transform: translateY(-2px);
+        }
+
+        .public-action:hover .public-action-arrow {
+            transform: translateX(3px);
+        }
+
+        .public-action-primary:hover::after {
+            transform: translateX(140%);
+        }
+
+        .landing-nav-link:hover::after,
+        .landing-nav-link:focus-visible::after {
+            right: 18%;
+            left: 18%;
+        }
+
+        .landing-demo-metric:hover {
+            border-color: rgb(37 99 235 / 22%);
+            box-shadow: 0 16px 30px -24px rgb(15 23 42 / 40%);
+            transform: translateY(-2px);
+        }
+    }
+}
+
+@keyframes mediflow-card-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+        box-shadow:
+            0 24px 46px -22px rgb(15 23 42 / 24%),
+            0 10px 24px -22px rgb(37 99 235 / 22%);
+    }
+
+    50% {
+        transform: translate3d(0, var(--landing-float-distance), 0);
+        box-shadow:
+            0 38px 66px -26px rgb(15 23 42 / 32%),
+            0 18px 36px -26px rgb(37 99 235 / 32%);
+    }
+}
+
+@keyframes landing-orbit-drift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(8px, -6px, 0) rotate(3deg);
+    }
+}
+
+@keyframes landing-status-pulse {
+    0%,
+    65%,
+    100% {
+        box-shadow: 0 0 0 0 rgb(16 185 129 / 30%);
+    }
+
+    35% {
+        box-shadow: 0 0 0 6px rgb(16 185 129 / 0%);
+    }
+}
+
+@keyframes landing-aura-breathe {
+    0%,
+    100% {
+        opacity: 0.72;
+        transform: scale(0.98);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
+@keyframes landing-demo-sheen {
+    0%,
+    58% {
+        transform: translateX(-160%) skewX(-12deg);
+    }
+
+    82%,
+    100% {
+        transform: translateX(300%) skewX(-12deg);
+    }
+}
+
+@keyframes landing-metric-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes landing-chart-grow {
+    from {
+        opacity: 0.35;
+        transform: scaleY(0.12);
+    }
+
+    to {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@media (min-width: 1024px) {
+    .landing-demo-float {
+        --landing-float-distance: -14px;
+    }
+
+    .landing-report-float {
+        --landing-float-distance: -14px;
+    }
+}
+
+@layer utilities {
+    .mediflow-scrollbar {
+        scrollbar-color: #CBD5E1 transparent;
+        scrollbar-width: thin;
+    }
+
+    .mediflow-scrollbar::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .mediflow-scrollbar::-webkit-scrollbar-thumb {
+        background-color: #CBD5E1;
+        border-radius: 999px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *:not(.landing-demo-float):not(.landing-report-float),
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .js [data-reveal],
+    .js [data-reveal].is-visible,
+    .js [data-reveal-group] > *,
+    .js [data-reveal-group] > .is-visible,
+    .landing-depth,
+    .landing-orbit,
+    .landing-demo-aura,
+    .landing-demo-shell::after,
+    .landing-demo-metric,
+    .landing-chart-bar,
+    .landing-status-dot,
+    .public-card:hover,
+    .public-card:hover .public-card-icon,
+    .public-action:hover,
+    .public-action:hover .public-action-arrow,
+    .public-action:active {
+        opacity: 1;
+        transform: none;
+    }
+
+    .landing-depth,
+    .landing-orbit,
+    .landing-demo-aura,
+    .landing-demo-metric,
+    .landing-chart-bar,
+    .landing-status-dot {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .landing-demo-shell::after {
+        display: none;
+        animation: none !important;
+    }
+}
